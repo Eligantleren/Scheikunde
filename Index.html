@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Practicumlab scheikunde</title>
+<meta name="claude:search" content="Oefen-simulator voor het scheikunde practicum (PO BINAS, vwo 5): voeg reagentia toe aan buisjes met onbekende stoffen en zie kleur, troebeling of gas. Daarna vul je in welke stof in welk buisje zit. Lijkt op een virtueel lab.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302c;--mut:#5c726e;--acc:#0f766e;--line:#cfdcd8;--ok:#1b8a3a;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b19;--card:#172826;--ink:#e3f0ed;--mut:#93aca7;--acc:#2dd4bf;--line:#2c4541;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme=dark]{--bg:#0f1b19;--card:#172826;--ink:#e3f0ed;--mut:#93aca7;--acc:#2dd4bf;--line:#2c4541;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:14px}h1{font:700 26px/1.1 Georgia,serif;margin:6px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible{outline:2px solid var(--acc)}
+.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+#rg{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.c{display:flex;gap:10px}.c.s{outline:2px solid var(--acc)}
+.tube{flex:none;width:58px;height:170px;border:3px solid var(--mut);border-top:0;border-radius:0 0 30px 30px;position:relative;overflow:hidden;background:rgba(255,255,255,.08)}
+.l{position:absolute;left:0;right:0;bottom:0;height:64%}.h{position:absolute;inset:0}.sd{position:absolute;left:0;right:0;bottom:0}
+.b{position:absolute;bottom:10%;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;animation:up 2.4s ease-out}
+@keyframes up{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-95px)}}
+@media(prefers-reduced-motion:reduce){.b{animation:none}}
+.i{flex:1;min-width:0}.log{font-size:13.5px;margin:6px 0;padding:0;list-style:none;max-height:170px;overflow:auto}.log li{border-top:1px solid var(--line);padding:3px 0}.log b{color:var(--acc)}
+.chip{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;border:1px solid var(--mut)}
+.r{font-weight:600;font-size:14px}.mut{color:var(--mut);font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}.tube::after{content:"";position:absolute;left:5px;top:0;bottom:16px;width:7px;border-radius:6px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));z-index:2}.l{border-top:2px solid rgba(255,255,255,.65)}.dp{position:absolute;top:-12px;left:23px;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--dc,#bcd);border:1px solid var(--mut);z-index:3;animation:dr .6s ease-in}@keyframes dr{0%{transform:translateY(0)}100%{transform:translateY(100px);opacity:.3}}@media(prefers-reduced-motion:reduce){.dp{display:none}}table{border-collapse:collapse;font-size:13px;width:100%}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}.tbw{overflow-x:auto}.eq{font-size:13.5px;font-weight:400;margin:4px 0}.fx .h{animation:fin 1.8s ease-out}.fx .sd{animation:fall 2.4s ease-in}.fx .l{animation:cf 1s}.fx{animation:sw .7s}@keyframes fin{0%{opacity:0;transform:translateY(-20px) scale(1.1)}100%{opacity:.5}}@keyframes fall{0%{transform:translateY(-70px);opacity:.2}100%{transform:none;opacity:1}}@keyframes cf{0%{filter:brightness(1.7) saturate(.3)}100%{filter:none}}@keyframes sw{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}@media(prefers-reduced-motion:reduce){.fx,.fx *{animation:none!important}}#chips button{margin:3px 3px 0 0;font-size:13.5px}#chips small{color:var(--mut);margin-left:4px}#scn{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(#3a4d55,#1f2c32);color:#eaf2f0;box-shadow:0 8px 24px rgba(0,0,0,.35);margin-bottom:12px}.wall{padding:14px 10px 0}#shf{display:flex;flex-wrap:wrap;gap:8px 7px;justify-content:center;padding-bottom:8px;border-bottom:10px solid #8b6a41;box-shadow:0 12px 14px -6px rgba(0,0,0,.6)}.bt{width:54px;cursor:pointer;transition:transform .2s,filter .2s}.bt:hover,.jr:hover{transform:translateY(-4px)}.bt.on,.jr.on{transform:translateY(-10px) scale(1.07);filter:drop-shadow(0 0 9px #ffd54f)}.bulb{display:block;width:20px;height:24px;margin:0 auto;border-radius:50% 50% 35% 35%;background:radial-gradient(circle at 35% 30%,#555,#111)}.neck{display:block;width:12px;height:9px;margin:0 auto;background:#ddd}.bd{position:relative;height:56px;border-radius:7px 7px 14px 14px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.1) 30%,rgba(190,215,230,.22) 70%,rgba(255,255,255,.45));overflow:hidden}.lq{position:absolute;left:0;right:0;bottom:0;height:70%;opacity:.8}.bd span{position:absolute;left:2px;right:2px;top:16px;background:#fff;color:#111;font:600 9.5px/1.15 system-ui;text-align:center;padding:2px 0;border-radius:2px}.tz{position:relative;overflow:hidden;padding:16px 10px 22px}.tz::before{content:'';position:absolute;left:0;right:0;top:0;height:130%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 110px),linear-gradient(#c29a62,#8f6a3c);transform:perspective(600px) rotateX(18deg);transform-origin:50% 0}.tz>*{position:relative}#hint3{text-align:center;font-weight:600;min-height:24px;margin-bottom:10px;text-shadow:0 1px 3px #000;color:#fff}#rack{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:18px}.st{width:86px;text-align:center}.cap{font-size:12px;color:#fff;text-shadow:0 1px 2px #000;min-height:18px}#rack .tube{width:64px;height:190px;margin:0 auto;border-color:rgba(255,255,255,.75);box-shadow:0 14px 12px -8px rgba(0,0,0,.5)}.base{height:9px;width:76px;margin:-1px auto 0;border-radius:3px;background:linear-gradient(#a8703b,#6b4422)}.ob{font-size:11.5px;min-height:46px;margin-top:6px;padding:3px 5px;border-radius:6px;background:rgba(0,0,0,.5);color:#fff}.st button{font-size:11px;padding:2px 8px;margin-top:4px}#rack .dp{top:-4px;animation:dr2 .6s ease-in forwards}@keyframes dr2{0%{transform:translateY(0)}100%{transform:translateY(160px);opacity:.3}}#jars{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}.jr{width:78px;text-align:center;cursor:pointer;transition:transform .2s,filter .2s}.lid{display:block;height:12px;width:56px;margin:0 auto;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#222,#666,#222)}.jb{position:relative;height:74px;border-radius:6px 6px 14px 14px;border:1px solid rgba(255,255,255,.6);background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 35%,rgba(180,210,230,.2) 70%,rgba(255,255,255,.4));overflow:hidden;box-shadow:0 12px 10px -6px rgba(0,0,0,.55)}.pwd{position:absolute;left:3px;right:3px;bottom:3px;height:46%;border-radius:50% 50% 12px 12px/35% 35% 12px 12px}.lqd{position:absolute;left:0;right:0;bottom:0;height:62%;opacity:.85}.jl{display:inline-block;margin-top:5px;background:#f4efe3;color:#222;font-size:12px;padding:1px 7px;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.4)}.rb i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid var(--mut)}
+</style></head><body><main>
+<h1>Practicumlab</h1>
+<div class="box" id="tabs" style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" onclick="mode('op')">Opdrachten</button><button onclick="mode('eig')">Eigen proef maken</button><button onclick="mode('lab')">Labtafel (alles mengen)</button><button onclick="view3=!view3;sc()">3D / lijst</button></div>
+<div class="box" id="opb"><div style="display:flex;flex-wrap:wrap;gap:8px"><select id="ps" aria-label="Kies proef"></select><button class="pri" onclick="run()">Nieuwe opdracht (husselen)</button></div>
+<p id="q" style="margin:10px 0 4px"></p><details><summary>Stoffen die in deze proef kunnen zitten</summary><p id="cand" class="mut"></p></details>
+<details><summary>Werkvolgorde (uit je practicumboekje)</summary><p class="mut">1) Voeg eerst water toe: lost het op (T45A)? 2) Probeer neerslagreacties (T45A). 3) Lukt dat niet: zuur/base (T49), bijv. zoutzuur. 4) Anders redox (T48): aangezuurd KMnO₄ ontkleurt bij een reductor; zetmeel wordt zwart bij jood.</p></details></div>
+<div class="box" id="stp" hidden><b id="stt"></b><div id="sact" style="margin:8px 0"></div><div id="chips"></div></div>
+<div id="rg" role="toolbar" aria-label="Reagentia"></div>
+<p class="mut" style="margin:0 0 8px">Vink de buisjes aan waar je het reagens aan toevoegt. Elk klik = een paar druppels.</p>
+<div class="grid" id="g"></div>
+<div id="scn" onclick="sc3(event)" style="display:none"></div><div id="an3" style="display:none"></div>
+<div class="box tbw" id="tb" style="margin-top:12px"></div>
+<div class="box" id="ckb" style="margin-top:12px"><button class="pri" onclick="chk()">Controleer mijn antwoorden</button> <span id="res" class="r"></span></div>
+</main>
+<script>
+const CAT={K:'K⁺',Na:'Na⁺',Ca:'Ca²⁺',Mg:'Mg²⁺',Ba:'Ba²⁺',Al:'Al³⁺',Zn:'Zn²⁺',Cu:'Cu²⁺',Fe2:'Fe²⁺',Fe3:'Fe³⁺',NH4:'NH₄⁺',H:'H⁺',Ag:'Ag⁺'};
+const rows=`1|Kaliumnitraat|K|NO3
+2|Kaliumjodide|K|I
+3|Natriumsulfiet|Na|SO3
+4|Kaliumcarbonaat|K|CO3
+5|Calciumsulfaat|Ca|SO4
+6|Natriumthiosulfaat|Na|S2O3
+7|Magnesiumsulfaat|Mg|SO4
+8|Koper(II)nitraat|Cu|NO3|#4a9fe0|blauw
+9|Aluminiumoxide|Al|O
+10|Bariumsulfaat|Ba|SO4
+11|Natriumsulfaat|Na|SO4
+12|Kaliumchloride|K|Cl
+13|Natriumnitraat|Na|NO3
+14|Calciumcarbonaat|Ca|CO3
+15|Bariumcarbonaat|Ba|CO3
+16|Zink(II)sulfaat|Zn|SO4
+17|IJzer(II)sulfaat|Fe2|SO4|#b9d99a|lichtgroen
+18|Natriumfosfaat|Na|PO4
+19|Ammoniumnitraat|NH4|NO3
+20|Magnesiumoxide|Mg|O
+21|Calciumnitraat|Ca|NO3
+22|Calciumoxide|Ca|O
+23|Calciumfosfaat|Ca|PO4
+24|Magnesiumnitraat|Mg|NO3
+25|Magnesiumcarbonaat|Mg|CO3
+26|Kaliumsulfaat|K|SO4
+27|Natriumjodide|Na|I
+28|Zinkpoeder|Zn|M|#9aa0a4|grijs
+29|Aluminiumpoeder|Al|M|#c4c8cc|zilvergrijs
+30|Koperpoeder|Cu|M|#b4552d|roodbruin
+31|Koper(II)oxide|Cu|O|#222|zwart
+32|Natriumcarbonaat|Na|CO3
+33|Koper(II)sulfaat|Cu|SO4|#3b8fe0|blauw
+34|Bariumnitraat|Ba|NO3
+36|Magnesiumpoeder|Mg|M|#b8bcc0|zilvergrijs
+A|Aluminiumchloride|Al|Cl
+B|IJzer(III)chloride|Fe3|Cl
+C|Natriumacetaat|Na|Ac
+D|Natriumhydroxide|Na|OH
+E|IJzer(II)chloride|Fe2|Cl
+F|Zoutzuur|H|Cl
+G|Natriumoxalaat|Na|C2O4
+H|Bariumjodide|Ba|I
+I|Zwavelzuur|H|SO4
+J|Magnesiumsulfaat|Mg|SO4
+K|Oxaalzuur|H|C2O4
+L|Fosforzuur|H|PO4`;
+const S={};rows.split('\n').forEach(r=>{const a=r.split('|');S[a[0]]={id:a[0],name:a[1],cat:a[2],an:a[3],hex:a[4]||'#f6f6f2',cn:a[5]||'wit',aq:isNaN(a[0])}});
+const WEAK=new Set(['CO3','PO4','OH','O','SO3','S2O3','C2O4','Ac']),BLOCK=new Set(['PO4','C2O4','CO3','OH','SO3','Ac']);
+const CH={K:1,Na:1,Ca:2,Mg:2,Ba:2,Al:3,Zn:2,Cu:2,Fe2:2,Fe3:3,NH4:1,Ag:1},AC={NO3:1,I:1,SO3:2,CO3:2,SO4:2,S2O3:2,Cl:1,PO4:3,OH:1,C2O4:2,Ac:1},SY={K:'K',Na:'Na',Ca:'Ca',Mg:'Mg',Ba:'Ba',Al:'Al',Zn:'Zn',Cu:'Cu',Fe2:'Fe',Fe3:'Fe',NH4:'NH₄',Ag:'Ag'},AF={NO3:'NO₃',I:'I',SO3:'SO₃',CO3:'CO₃',SO4:'SO₄',S2O3:'S₂O₃',Cl:'Cl',PO4:'PO₄',OH:'OH',C2O4:'C₂O₄',Ac:'CH₃COO'};
+const sb=n=>n>1?'₀₁₂₃₄₅'[n]:'',gcd=(a,b)=>b?gcd(b,a%b):a,pe=(t,s)=>{if(!t.eq.includes(s))t.eq.push(s)};
+function eqn(c,a,dis){const cc=CH[c],ac=AC[a],g=gcd(cc,ac),nc=ac/g,na=cc/g,ci=SY[c]+(cc>1?['','','²','³'][cc]:'')+'⁺',ai=AF[a]+(ac>1?['','','²','³'][ac]:'')+'⁻',f=(nc>1&&c=='NH4'?'(NH₄)':SY[c])+sb(nc)+(na>1&&a!='I'&&a!='Cl'?'('+AF[a]+')':AF[a])+sb(na),ion=(nc>1?nc+' ':'')+ci+'(aq) + '+(na>1?na+' ':'')+ai+'(aq)';return dis?f+'(s) → '+ion:ion+' → '+f+'(s)'}
+function acq(t,s){if(s.an=='O')pe(t,s.cat=='Al'?'Al₂O₃(s) + 6 H₃O⁺ → 2 Al³⁺(aq) + 9 H₂O':SY[s.cat]+'O(s) + 2 H₃O⁺ → '+SY[s.cat]+'²⁺(aq) + 3 H₂O');if(s.an=='PO4')pe(t,'PO₄³⁻ + 3 H₃O⁺ → 3 H₂O + H₃PO₄')}
+function tbl(){const el=document.getElementById('tb'),cols=[];T.forEach(x=>x.t.log.forEach(l=>{if(!cols.includes(l[0]))cols.push(l[0])}));if(!cols.length){el.innerHTML='';return}el.innerHTML='<b>Waarnemingentabel</b><table><tr><th>Buisje</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+T.map((x,i)=>'<tr><td>'+(i+1)+'</td>'+cols.map(c=>{const l=[...x.t.log].reverse().find(l=>l[0]==c);return'<td>'+(l?l[1].split('. Nu')[0]:'')+'</td>'}).join('')+'</tr>').join('')+'</table>'}
+let M='op',pick=new Set();Object.assign(CH,{H:1});Object.assign(SY,{H:'H'});Object.assign(AC,{O:2});Object.assign(AF,{O:'O'});
+const AN=['NO3','Ac','Cl','Br','I','SO4','F','S','OH','SO3','CO3','PO4','O'],TB={Na:'gggggggrggggr',K:'gggggggrggggr',NH4:'gggggggrigrri',Mg:'ggggggsrsmmss',Al:'gggggggrsrsss',Fe2:'ggggggmssssss',Zn:'gggggggssssss',Fe3:'ggggrgmrsrrss',Cu:'ggggrggssssss',Ca:'gggggmsrmsssr',Ba:'gggggsmrgsssr',Ag:'gmsssmgsissss'};
+const cion=c=>SY[c]+(CH[c]>1?['','','²','³'][CH[c]]:'')+'⁺',EM={Mg:-2.37,Al:-1.66,Zn:-.76,Cu:.34},EC={Ag:[.8,'Ag',1,'zilvergrijs'],Cu:[.34,'Cu',2,'roodbruin'],Fe3:[.77,'Fe²⁺',1],Fe2:[-.45,'Fe',2,'grijs'],Zn:[-.76,'Zn',2,'grijs']};
+function fml(s){if(s.an=='M')return SY[s.cat];const cc=CH[s.cat],ac=AC[s.an],g=gcd(cc,ac),nc=ac/g,na=cc/g;return(nc>1&&s.cat=='NH4'?'(NH₄)':SY[s.cat])+sb(nc)+(na>1&&AF[s.an].length>1&&s.an!='Cl'?'('+AF[s.an]+')':AF[s.an])+sb(na)}
+function redoxSolid(t,ev){const s=t.solid;if(!s||s.an!='M')return;const em=EM[s.cat],a=CH[s.cat];for(const c in EC){if(c!=s.cat&&t.cats.has(c)&&EC[c][0]>em){const[e,p,b,n]=EC[c],g=gcd(a,b),mc=b/g,cc=a/g,k=x=>x>1?x+' ':'';t.cats.delete(c);t.cats.add(s.cat);if(c=='Fe3'){t.cats.add('Fe2');ev.push('kleur verandert (Fe³⁺ wordt Fe²⁺)')}else{if(c=='Cu')t.cu=1;else t.dp=n;ev.push('laagje ('+n+') op het metaal')}pe(t,k(mc)+SY[s.cat]+'(s) + '+k(cc)+cion(c)+'(aq) → '+k(mc)+cion(s.cat)+'(aq) + '+k(cc)+p+(c=='Fe3'?'(aq)':'(s)'))}}}
+function redoxIons(t,ev){const C=t.cats,A=t.ans;if(C.has('Fe3')&&A.has('I')){C.delete('Fe3');C.add('Fe2');A.delete('I');t.I2=true;pe(t,'2 Fe³⁺(aq) + 2 I⁻(aq) → 2 Fe²⁺(aq) + I₂(aq)');ev.push('bruin/geel (jood)')}
+if(C.has('Cu')&&A.has('I')){C.delete('Cu');A.delete('I');t.I2=true;t.ppt.push(['Cu','I']);pe(t,'2 Cu²⁺(aq) + 4 I⁻(aq) → 2 CuI(s) + I₂(aq)');ev.push('neerslag (wit) en bruin/geel (jood)')}
+if(C.has('Fe3')&&A.has('S2O3')){C.delete('Fe3');C.add('Fe2');A.delete('S2O3');pe(t,'2 Fe³⁺(aq) + 2 S₂O₃²⁻(aq) → 2 Fe²⁺(aq) + S₄O₆²⁻(aq)');ev.push('kleur verandert')}
+if(C.has('Fe3')&&A.has('SO3')){C.delete('Fe3');C.add('Fe2');A.delete('SO3');A.add('SO4');pe(t,'2 Fe³⁺(aq) + SO₃²⁻(aq) + H₂O(l) → 2 Fe²⁺(aq) + SO₄²⁻(aq) + 2 H⁺(aq)');ev.push('kleur verandert')}
+for(const c of['Al','Fe3'])if(C.has(c)&&(A.has('CO3')||A.has('SO3'))){C.delete(c);A.delete('CO3');A.delete('SO3');t.ppt.push([c,'OH']);t.bub=1;ev.push('neerslag ('+pcol(c,'OH')[1]+') en gasontwikkeling')}
+if(C.has('NH4')&&A.has('OH')){A.delete('OH');t.bub=1;pe(t,'NH₄⁺(aq) + OH⁻(aq) → NH₃(g) + H₂O(l)');ev.push('gas (prikkelende geur)')}}
+function mixsel(i){return'<select onchange="mix('+i+',this.value)"><option value="">Voeg stof toe…</option>'+Object.values(S).map(s=>'<option value="'+s.id+'">'+s.id+'. '+s.name+'</option>').join('')+'</select>'}
+function mix(i,id){if(!id)return;const x=T[i],t=x.t,s=S[id],ev=[];t.bub=0;const nm='+ '+s.name;if(!t.watered){t.log.push([nm,'Voeg eerst water toe aan dit buisje.']);draw();return}
+if(s.aq){if(s.cat=='H')acidify(t,ev,0,s.an);else addIons(t,[s.cat],[s.an],ev)}else if(t.solid)ev.push('er zit al een vaste stof in: gebruik een nieuw buisje');else{t.solid=s;
+if(t.acid&&(s.an=='M'||WEAK.has(s.an)))acidify(t,ev,1);else if(s.an=='M')redoxSolid(t,ev);else if(s.an=='O'&&s.cat=='Ca'){t.ppt.push(['Ca','OH']);t.ans.add('OH');t.solid=null;ev.push('lost slecht op, troebel')}else if(s.an!='O'&&!ins(s.cat,s.an)){t.solid=null;pe(t,eqn(s.cat,s.an,1));addIons(t,[s.cat],[s.an],ev);ev.push('lost op')}else ev.push('lost niet op')}
+t.log.push([nm,(ev.length?ev.join(', ')+'. ':'Geen verandering. ')+'Nu: '+state(t)]);t.fx=1;draw()}
+const sortId=ids=>ids.slice().sort((a,b)=>(isNaN(a)-isNaN(b))||(isNaN(a)?a.localeCompare(b):a-b));
+function chips(){document.getElementById('chips').innerHTML=Object.values(S).map(s=>'<button class="rb'+(M=='eig'&&pick.has(s.id)?' pri':'')+'" onclick="chip(\''+s.id+'\')"><i style="background:'+s.hex+'"></i>'+s.id+'. '+s.name+'<small>'+fml(s)+'</small></button>').join('')}
+function chip(id){if(M=='lab'){if(T.length<8){T.push({s:S[id],t:mk(S[id]),on:true,truth:id})}draw()}else{pick.has(id)?pick.delete(id):pick.add(id);chips()}}
+function pre(k){pick=new Set(k?sh(Object.keys(S)).slice(0,5):['2','6','3','17','B','28','30','36']);chips()}
+function go(){const ids=[...pick],q=document.getElementById('q');if(ids.length<2||ids.length>8){q.textContent='Kies 2 tot 8 stoffen.';return}q.textContent='Eigen proef: welke stof zit in welk buisje?';cur={opts:sortId(ids),ex:null};T=sh(ids).map(id=>({s:S[id],t:mk(S[id]),on:true,truth:id}));selA=T.map(_=>'');done=false;document.getElementById('res').textContent='';draw()}
+function mode(m){M=m;const op=m=='op',g=id=>document.getElementById(id);g('opb').hidden=!op;g('stp').hidden=op;g('ckb').hidden=m=='lab';if(op){run();return}
+g('stt').textContent=m=='lab'?'Labtafel: klik op een stof voor een buisje (max 8). Meng met "Voeg stof toe" bij elk buisje.':'Eigen proef: kies 2 tot 8 stoffen (dit zijn de stoffen die in de buisjes komen).';
+g('sact').innerHTML=m=='eig'?'<button class="pri" onclick="go()">Start eigen proef</button> <button onclick="pre(0)">Veel redox</button> <button onclick="pre(1)">Willekeurig 5</button>':'<button onclick="T=[];draw()">Leeg maken</button>';
+pick=new Set();T=[];selA=[];done=false;cur={opts:[],ex:null};g('q').textContent='';g('res').textContent='';chips();draw()}
+let view3=true,JR=[],SC=[],sel3=null,busy=0,r3=0;Object.assign(AF,{F:'F'});Object.assign(AC,{F:1});
+const BT=[['Ca(NO3)2','Ca(NO₃)₂',['Ca'],['NO3']],['H2SO4','H₂SO₄'],['Mg(NO3)2','Mg(NO₃)₂',['Mg'],['NO3']],['NaOH','NaOH',['Na'],['OH']],['ZnCl2','ZnCl₂',['Zn'],['Cl']],['CaCl2','CaCl₂',['Ca'],['Cl']],['Zn(NO3)2','Zn(NO₃)₂',['Zn'],['NO3']],['MgCl2','MgCl₂',['Mg'],['Cl']],['NaNO3','NaNO₃',['Na'],['NO3']],['NH4Cl','NH₄Cl',['NH4'],['Cl']],['Ba(NO3)2','Ba(NO₃)₂',['Ba'],['NO3']],['HCl','HCl'],['KNO3','KNO₃',['K'],['NO3']],['NaCl','NaCl',['Na'],['Cl']],['NH3','NH₃',[],['OH']],['BaCl','BaCl₂',['Ba'],['Cl']],['FeCl3','FeCl₃',['Fe3'],['Cl'],'#e6c056'],['Mn','KMnO₄ (aangezuurd)',[],[],'#8e24aa'],['CO3','Na₂CO₃',['Na'],['CO3']],['Na2SO4','Na₂SO₄',['Na'],['SO4']],['Al(NO3)3','Al(NO₃)₃',['Al'],['NO3']],['CuSO4','CuSO₄',['Cu'],['SO4'],'#3b95e0'],['K2CO3','K₂CO₃',['K'],['CO3']],['Al2(SO4)3','Al₂(SO₄)₃',['Al'],['SO4']],['Na2S2O3','Na₂S₂O₃',['Na'],['S2O3']],['Ag','AgNO₃',['Ag'],['NO3']],['Cu(NO3)2','Cu(NO₃)₂',['Cu'],['NO3'],'#3b95e0'],['NaF','NaF',['Na'],['F']],['MgSO4','MgSO₄',['Mg'],['SO4']],['Na3PO4','Na₃PO₄',['Na'],['PO4']],['st','Zetmeel',[],[],'#f4f0e0'],['pH','pH-papier',[],[],'#e8a33a'],['H2O','Water',[],[]]];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,hint=m=>{const h=document.getElementById('hint3');if(h)h.textContent=m};
+function tin(t){if(!t)return'';const lc=lcol(t),p=pptTop(t);return(t.watered?`<div class='l' style='background:${lc[0]};opacity:.85'></div>`+(p&&t.ppt.length?`<div class='h' style='background:${p[0]};opacity:.5'></div><div class='sd' style='height:16%;background:${p[0]}'></div>`:'')+(t.solid?`<div class='sd' style='height:14%;background:${t.solid.hex}'></div>`:''):`<div class='sd' style='height:16%;background:${t.solid?t.solid.hex:'#ccc'}'></div>`)+(t.cu?`<div class='sd' style='height:8%;background:#b4552d'></div>`:'')+bubbles(t.bub)}
+function tubeH(s,i){const t=s.t,h=`<div class='st' data-i='${i}'><div class='cap'>${s.jar?'Potje '+s.jar.n:'leeg'}</div><div class='tube${t&&t.fx?' fx':''}'>${tin(t)}</div><div class='base'></div><div class='ob'>${s.obs}</div><button class='x' onclick='emp(${i})'>leeg</button></div>`;if(t)t.fx=0;return h}
+const jcol=j=>j.s.aq?lcol(mk(j.s,j.ex))[0]:j.s.hex,jarH=j=>`<div class='jr' data-i='${j.n-1}'><i class='lid'></i><div class='jb'><i class='${j.s.aq?'lqd':'pwd'}' style='background:${jcol(j)}'></i></div><span class='jl'>Potje ${j.n}</span></div>`,btl=b=>`<div class='bt' data-id='${b[0]}'><i class='bulb'></i><i class='neck'></i><div class='bd'><i class='lq' style='background:${b[4]||'#cfe6f3'}'></i><span>${b[1]}</span></div></div>`;
+function tbl2(){const el=document.getElementById('tb'),rows=SC.filter(s=>s.t),cols=[];rows.forEach(s=>s.t.log.forEach(l=>{if(!cols.includes(l[0]))cols.push(l[0])}));el.innerHTML=cols.length?'<b>Waarnemingentabel</b><table><tr><th>Potje</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows.map(s=>'<tr><td>'+s.jar.n+'</td>'+cols.map(c=>{const l=[...s.t.log].reverse().find(l=>l[0]==c);return'<td>'+(l?l[1].split('. Nu')[0]:'')+'</td>'}).join('')+'</tr>').join('')+'</table>':''}
+function hl(){document.querySelectorAll('#scn .bt,#scn .jr').forEach(el=>el.classList.toggle('on',!!(sel3&&((sel3.k=='b'&&el.dataset.id==sel3.id)||(sel3.k=='j'&&el.dataset.i==sel3.i)))));hint(!JR.length?'Kies een opdracht (of start een eigen proef) om potjes te krijgen.':!sel3?'Kies een potje of een druppelflesje.':sel3.k=='j'?'Potje '+(sel3.i+1)+' gekozen: klik op een leeg buisje.':'Gekozen: '+BT.find(b=>b[0]==sel3.id)[1]+'. Klik op het buisje waar het bij moet.')}
+function render3(){document.getElementById('scn').innerHTML=`<div class='wall'><div id='shf'>${BT.map(btl).join('')}</div></div><div class='tz'><div id='hint3'></div><div id='rack'>${SC.map(tubeH).join('')}</div><div id='jars'>${JR.map(jarH).join('')}</div></div>`;tbl2();hl()}
+function upd(i){document.querySelector(`.st[data-i='${i}']`).outerHTML=tubeH(SC[i],i);tbl2()}
+function emp(i){if(busy)return;SC[i]={t:null,jar:null,obs:''};upd(i)}
+function drops(dst,col,n){for(let i=0;i<n;i++){const d=document.createElement('i');d.className='dp';d.style.cssText=`--dc:${col};left:${22+i%3*7}px;animation-delay:${i*.1}s`;dst.appendChild(d);setTimeout(()=>d.remove(),1000+i*100)}}
+function fly(src,dst,tilt,col,cb){if(RM){cb();return}busy=1;const a=src.getBoundingClientRect(),b=dst.getBoundingClientRect(),c=src.cloneNode(true);c.classList.remove('on');c.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;margin:0;z-index:60;pointer-events:none;transition:transform .7s cubic-bezier(.4,0,.2,1)`;document.body.appendChild(c);src.style.opacity=.3;const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top-a.top-a.height-6;requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${dx}px,${dy}px) rotate(${tilt}deg)`}));setTimeout(()=>drops(dst,col,tilt?6:0),700);setTimeout(cb,1350);setTimeout(()=>{c.style.transition='transform .6s';c.style.transform='none'},1400);setTimeout(()=>{c.remove();src.style.opacity='';busy=0},2050)}
+function act(i){const s=SC[i],dst=document.querySelector(`.st[data-i='${i}'] .tube`);if(sel3.k=='j'){const j=JR[sel3.i];if(s.t){hint('Dit buisje is al gebruikt: klik eerst op "leeg".');return}fly(document.querySelector(`.jr[data-i='${sel3.i}']`),dst,j.s.aq?110:70,jcol(j),()=>{s.jar=j;s.t=mk(j.s,j.ex);j.t=s.t;s.t.fx=1;s.obs=j.s.aq?'Vloeistof ('+lcol(s.t)[1]+')':'Vaste stof ('+j.s.cn+')';upd(i)})}else{if(!s.t){hint('Doe eerst een stof uit een potje in het buisje.');return}const id=sel3.id,b=BT.find(x=>x[0]==id);fly(document.querySelector(`.bt[data-id='${id}']`),dst,id=='pH'?0:180,b[4]||'#cfe6f3',()=>{const o=react(s.t,id);s.t.log.push([b[1],o]);s.t.fx=1;s.obs=o.split('. Nu')[0];upd(i)})}}
+function sc3(e){if(busy||e.target.closest('.x'))return;const b=e.target.closest('.bt'),j=e.target.closest('.jr'),s=e.target.closest('.st');if(b)sel3={k:'b',id:b.dataset.id};else if(j)sel3={k:'j',i:+j.dataset.i};else if(s&&sel3){act(+s.dataset.i);return}else return;hl()}
+function ans3(){document.getElementById('an3').innerHTML=JR.length?`<div class='box'><b>Wat zit in welk potje?</b><div class='grid' style='margin:8px 0'>${JR.map((j,i)=>`<div><span class='r'>Potje ${j.n}</span> <select onchange='JR[${i}].ans=this.value'><option value=''>Welke stof?</option>${cur.opts.map(o=>`<option value='${o}'>${cur.ex?(o=='1'?'Verontreinigd':'Niet verontreinigd'):S[o].id+'. '+S[o].name}</option>`).join('')}</select><div id='r3${i}' class='r'></div></div>`).join('')}</div><button class='pri' onclick='chk3()'>Controleer</button> <span id='rs3' class='r'></span></div>`:''}
+function chk3(){let ok=0;JR.forEach((j,i)=>{const g=j.ans==j.truth,nm=cur.ex?(j.truth=='1'?'Verontreinigd':'Niet verontreinigd'):j.s.name;if(g)ok++;document.getElementById('r3'+i).innerHTML=`<span class='${g?'ok':'bad'}'>${g?'Goed: ':'Het was: '}${nm}</span>`+(j.t&&j.t.eq.length?`<div class='eq'>${j.t.eq.join('<br>')}</div>`:'')});document.getElementById('rs3').textContent=ok+' van '+JR.length+' goed'}
+function sc(){const on=view3&&M!='lab',g=id=>document.getElementById(id);g('scn').style.display=on?'block':'none';g('an3').style.display=on?'block':'none';g('g').style.display=on?'none':'';g('rg').style.display=on?'none':'';g('ckb').style.display=on?'none':'';if(!on){g('tb').innerHTML='';draw();return}
+if(!r3){r3=1;BT.forEach(b=>{if(!R.find(r=>r[0]==b[0]))R.push([b[0],b[1],b[2]||[],b[3]||[]])})}
+JR=T.map((x,i)=>({s:x.s,ex:x.ex||null,truth:x.truth,n:i+1,ans:'',t:null}));SC=Array.from({length:JR.length?JR.length+2:0},()=>({t:null,jar:null,obs:''}));sel3=null;busy=0;render3();ans3()}
+const _run=run,_go=go,_mode=mode;run=function(){_run();sc()};go=function(){_go();sc()};mode=function(m){_mode(m);sc()};
+function ins(c,a){if(c=='H')return false;const i=AN.indexOf(a);if(i>=0&&TB[c])return'sm'.includes(TB[c][i]);if(['Na','K','NH4'].includes(c))return false;if(a=='NO3'||a=='Ac')return false;if(a=='Cl'||a=='I')return c=='Ag';if(a=='SO4')return c=='Ba'||c=='Ca';if(a=='OH')return c!='Ba';if(a=='S2O3')return c=='Ag';if(a=='C2O4')return['Ca','Ba','Ag'].includes(c);return true}
+function pcol(c,a){if(c=='S')return['#e6d23a','geel'];if(a=='OH'){if(c=='Cu')return['#4a8fe0','blauw'];if(c=='Fe2')return['#7fae6a','groen'];if(c=='Fe3')return['#a0522d','bruin']}if(a=='CO3'&&c=='Cu')return['#5fb7a0','blauwgroen'];if(c=='Ag'&&(a=='I'||a=='PO4'||a=='CO3'))return['#e8d44a','geel'];return['#f4f4f0','wit']}
+const P=[[1,'Welke stof zit in welk buisje?',['A','1','21']],[2,'Welke stof zit in welk buisje? (neerslagreacties)',['4','13','26','27']],[3,'Gebruik pH-papier.',['I','18','24']],[4,'Onderzoek welke stof in welk buisje zit.',['20','25']],[5,'Onderzoek welke stof in welk buisje zit.',['10','14','23']],[6,'Welke stof zit in welk buisje?',['9','15','16']],[7,'Onderzoek welke stof in welk buisje zit.',['4','11','22','23']],[8,'Koper en zink: welke zit waar?',['28','30']],[9,'Welke stof zit in welk buisje?',['6','11']],[10,'Onderzoek welke stof in welk buisje zit.',['B','12','17']],[11,'Onderzoek welke stof in welk buisje zit.',['7','16','29']],[12,'Welke stof zit in welk buisje?',['2','3','12','18']],[13,'Welke stof zit in welk buisje?',['C','G']],[14,'Van alles door elkaar: vijf buisjes.',['10','30','31','32','33']],[15,'Van alles door elkaar: zes buisjes.',['E','36','7','8','19','28']],[16,'Is het zoutzuur (fles F) verontreinigd met zwavelzuur?',['F'],{ans:['SO4']}],[17,'Is het fosforzuur (fles L) verontreinigd met zwavelzuur?',['L'],{ans:['SO4']}],[18,'Is het natriumjodide verontreinigd met bariumjodide?',['27'],{cats:['Ba']}],[19,'Is het zoutzuur verontreinigd met oxaalzuur?',['F'],{ans:['C2O4']}]];
+const R=[['H2O','Water',[],[]],['HCl','Zoutzuur',['H'],['Cl']],['CO3','Na₂CO₃-opl.',['Na'],['CO3']],['BaCl','BaCl₂-opl.',['Ba'],['Cl']],['CuSO4','CuSO₄-opl.',['Cu'],['SO4']],['MgSO4','MgSO₄-opl.',['Mg'],['SO4']],['KOH','KOH (kaliloog)',['K'],['OH']],['Ag','AgNO₃-opl.',['Ag'],['NO3']],['Mn','Aangezuurd KMnO₄'],['st','Zetmeel'],['pH','pH-papier']];
+let cur,T=[],selA=[],done=false;
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function mk(s,ex){const t={s,solid:s.aq?null:s,cats:new Set(),ans:new Set(),ppt:[],acid:false,watered:s.aq,log:[],eq:[],bub:0};if(s.aq){t.cats.add(s.cat);t.ans.add(s.an);if(s.cat=='H')t.acid=true}if(ex){(ex.cats||[]).forEach(c=>t.cats.add(c));(ex.ans||[]).forEach(a=>t.ans.add(a))}return t}
+function lcol(t){if(t.st)return['#1b1f4a','zwart/donkerblauw'];if(t.mn)return['#8e24aa','paars'];if(t.I2)return['#c98a2b','bruin/geel'];if(t.cats.has('Cu'))return['#3b95e0','blauw'];if(t.cats.has('Fe3'))return['#e6c056','geel'];if(t.cats.has('Fe2'))return['#b6dc98','lichtgroen'];return['#cfe6f3','kleurloos']}
+function ph(t){if(t.cats.has('H')||t.acid)return 2;const b={OH:13,PO4:12,CO3:11,SO3:9,Ac:9,C2O4:8};let m=7;t.ans.forEach(a=>{if(b[a]>m)m=b[a]});if(m>7)return m;const z={Fe3:2,Al:3,NH4:5,Cu:5,Fe2:5,Zn:6};let n=7;t.cats.forEach(c=>{if(z[c]<n)n=z[c]});return n}
+function pc(p){return p<=3?'#e8452c':p<=5?'#f08a24':p<7?'#e8d23a':p==7?'#6bb04a':p<=9?'#3a8f8a':p<12?'#4a52b8':'#6a3aa8'}
+function pptTop(t){const p=t.ppt[t.ppt.length-1];return p?pcol(p[0],p[1]):(t.solid&&t.solid.an!='M'&&t.watered?[t.solid.hex,t.solid.cn]:null)}
+function state(t){const p=pptTop(t);let s=p?'troebel ('+p[1]+')':'helder';s+=', vloeistof '+lcol(t)[1];if(t.solid&&t.solid.an=='M'&&t.watered)s+=', metaalpoeder ('+t.solid.cn+') op de bodem';if(t.cu)s+=', roodbruin laagje';if(t.dp)s+=', '+t.dp+' laagje';return s}
+function addIons(t,cs,as,ev){const used=new Set(),np=[],ck=(c,a)=>ins(c,a)&&!(t.acid&&BLOCK.has(a));
+if(t.cats.has('H')){const k=as.filter(a=>a=='OH'||a=='CO3');if(k.length){t.cats.delete('H');t.acid=false;if(k.includes('CO3')){t.bub=1;ev.push('gasontwikkeling')}as=as.filter(a=>!k.includes(a))}}
+cs.forEach(c=>t.ans.forEach(a=>{if(ck(c,a)){np.push([c,a]);used.add('c'+c)}}));as.forEach(a=>t.cats.forEach(c=>{if(ck(c,a)){np.push([c,a]);used.add('a'+a)}}));
+cs.forEach(c=>{if(!used.has('c'+c))t.cats.add(c)});as.forEach(a=>{if(!used.has('a'+a))t.ans.add(a)});
+np.forEach(p=>{if(!t.ppt.some(q=>q[0]==p[0]&&q[1]==p[1])){t.ppt.push(p);pe(t,eqn(p[0],p[1],0));ev.push('neerslag ('+pcol(p[0],p[1])[1]+')')}});redoxIons(t,ev);redoxSolid(t,ev)}
+function acidify(t,ev,na,an){let gas=0;const eat=a=>{if(a=='CO3')pe(t,'CO₃²⁻ + 2 H₃O⁺ → 3 H₂O + CO₂(g)');if(a=='SO3')pe(t,'SO₃²⁻ + 2 H₃O⁺ → 3 H₂O + SO₂(g)');if(a=='S2O3')pe(t,'S₂O₃²⁻ + 2 H₃O⁺ → S(s) + SO₂(g) + 3 H₂O');if(a=='CO3'||a=='SO3')gas=Math.max(gas,1);if(a=='S2O3'){gas=Math.max(gas,1);if(!t.ppt.some(p=>p[0]=='S'))t.ppt.push(['S','S'])}};
+const s=t.solid;if(s&&t.watered){if(s.an=='M'){if(s.cat!='Cu'){gas=s.cat=='Mg'?2:1;pe(t,s.cat=='Al'?'2 Al(s) + 6 H₃O⁺ → 2 Al³⁺(aq) + 6 H₂O + 3 H₂(g)':SY[s.cat]+'(s) + 2 H₃O⁺ → '+SY[s.cat]+'²⁺(aq) + 2 H₂O + H₂(g)');t.cats.add(s.cat);t.solid=null;ev.push('metaal lost op')}}else if(WEAK.has(s.an)){eat(s.an);acq(t,s);t.cats.add(s.cat);if(s.an=='PO4'||s.an=='C2O4')t.ans.add(s.an);t.solid=null;ev.push('stof lost op')}}
+t.ppt=t.ppt.filter(p=>{if(WEAK.has(p[1])){eat(p[1]);t.cats.add(p[0]);if(p[1]=='PO4'||p[1]=='C2O4')t.ans.add(p[1]);ev.push('neerslag lost op');return false}return true});
+['CO3','SO3','S2O3','OH','Ac'].forEach(a=>{if(t.ans.has(a)){t.ans.delete(a);eat(a)}});
+t.acid=true;if(!na)addIons(t,['H'],[an||'Cl'],ev);t.bub=gas;if(gas)ev.push(gas==2?'hevige gasontwikkeling':'gasontwikkeling')}
+function react(t,id){const ev=[];t.bub=0;const r=R.find(x=>x[0]==id);
+if(id!='H2O'&&!t.watered)return'Eerst water toevoegen (de stof moet eerst oplossen).';
+if(id=='H2O'){if(t.watered)return'Verdund, geen verandering. Nu: '+state(t);t.watered=true;const s=t.solid;
+if(s.an=='M')ev.push('metaal blijft onopgelost');else if(s.an=='O'){if(s.cat=='Ca'){t.ppt.push(['Ca','OH']);t.ans.add('OH');t.solid=null;ev.push('lost slecht op, troebel')}else ev.push('lost niet op')}else if(ins(s.cat,s.an))ev.push('lost niet op');else{t.cats.add(s.cat);t.ans.add(s.an);t.solid=null;pe(t,eqn(s.cat,s.an,1));ev.push('lost op')}}
+else if(id=='HCl')acidify(t,ev);else if(id=='H2SO4')acidify(t,ev,0,'SO4');
+else if(id=='pH'){const p=ph(t);return'pH-papier: pH ≈ '+p+' <span class="chip" style="background:'+pc(p)+'"></span>'}
+else if(id=='st'){if(t.I2){t.st=1;ev.push('zwart/donkerblauw')}else ev.push(t.mn?'paars (geen jood)':'geen reactie')}
+else if(id=='Mn'){const red=[...t.ans].some(a=>['I','S2O3','SO3','C2O4'].includes(a))||t.cats.has('Fe2')||(t.solid&&t.solid.an=='M');
+if(red){if(t.ans.has('I')){t.I2=true;t.ans.delete('I');pe(t,'2 MnO₄⁻ + 16 H⁺ + 10 I⁻ → 2 Mn²⁺ + 8 H₂O + 5 I₂')}if(t.ans.has('S2O3'))pe(t,'2 MnO₄⁻ + 16 H⁺ + 10 S₂O₃²⁻ → 2 Mn²⁺ + 8 H₂O + 5 S₄O₆²⁻');if(t.ans.has('C2O4'))pe(t,'2 MnO₄⁻ + 16 H⁺ + 5 C₂O₄²⁻ → 2 Mn²⁺ + 8 H₂O + 10 CO₂');if(t.cats.has('Fe2')){t.cats.delete('Fe2');t.cats.add('Fe3');pe(t,'MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺')}t.mn=false;ev.push('paars verdwijnt (ontkleurd)')}else{t.mn=true;ev.push('blijft paars')}}
+else if(id=='CuSO4'&&t.solid&&t.solid.an=='M'&&['Mg','Al','Zn'].includes(t.solid.cat)){t.cu=1;pe(t,t.solid.cat=='Al'?'2 Al(s) + 3 Cu²⁺(aq) → 2 Al³⁺(aq) + 3 Cu(s)':SY[t.solid.cat]+'(s) + Cu²⁺(aq) → '+SY[t.solid.cat]+'²⁺(aq) + Cu(s)');t.ans.add('SO4');t.cats.add(t.solid.cat);ev.push('blauw verdwijnt, roodbruin laagje op het metaal')}
+else addIons(t,r[2],r[3],ev);
+if(t.bub&&!ev.some(e=>e.includes('gas')))ev.push('gasontwikkeling');
+return(ev.length?ev.join(', ')+'. ':'Geen verandering. ')+'Nu: '+state(t)}
+function bubbles(n){let h='';for(let i=0;i<n*9;i++)h+='<i class="b" style="left:'+(6+(i*7)%38)+'px;width:'+(3+i%4*2)+'px;height:'+(3+i%4*2)+'px;animation-delay:'+(i*.12)+'s;animation-duration:'+(1.6+i%5*.35)+'s"></i>';return h}
+function draw(){document.getElementById('g').innerHTML=T.map((x,i)=>{const t=x.t,lc=lcol(t),p=pptTop(t),liq=t.watered;
+const tube='<div class="tube'+(t.fx?' fx':'')+'">'+(liq?'<div class="l" style="background:'+lc[0]+';opacity:.85"></div>'+(p&&t.ppt.length?'<div class="h" style="background:'+p[0]+';opacity:.5"></div><div class="sd" style="height:16%;background:'+p[0]+'"></div>':'')+(t.solid&&t.watered?'<div class="sd" style="height:14%;background:'+t.solid.hex+'"></div>':''):'<div class="sd" style="height:16%;background:'+(t.solid?t.solid.hex:'#ccc')+'"></div>')+(t.cu?'<div class="sd" style="height:8%;background:#b4552d"></div>':'')+bubbles(t.bub)+'</div>';
+const start=x.t.s.aq?'':'Begin: '+x.t.s.cn+' poeder/vaste stof';
+const ans='<select onchange="selA['+i+']=this.value" '+(done?'disabled':'')+'><option value="">Welke stof?</option>'+cur.opts.map(o=>'<option value="'+o+'"'+(selA[i]==o?' selected':'')+'>'+(cur.ex?(o=='1'?'Verontreinigd':'Niet verontreinigd'):S[o].id+'. '+S[o].name)+'</option>').join('')+'</select>';
+return'<div class="box c'+(x.on?' s':'')+'"><div>'+tube+'</div><div class="i"><label class="r"><input type="checkbox" '+(x.on?'checked':'')+' onchange="T['+i+'].on=this.checked;draw()">'+(M=='lab'?' '+x.s.id+'. '+x.s.name:' Buisje '+(i+1))+'</label><div class="mut">'+(start||'Oplossing, '+lc[1])+'</div><ul class="log">'+t.log.map(l=>'<li><b>'+l[0]+':</b> '+l[1]+'</li>').join('')+'</ul>'+(M=='lab'?(t.eq.length?'<div class="eq">'+t.eq.join('<br>')+'</div>':'')+mixsel(i):ans)+' <button onclick="rs('+i+')" title="Begin met een vers buisje">Nieuw buisje</button><div class="r" id="v'+i+'"></div></div></div>'}).join('')}
+const RC={HCl:'#d8f0e4',CO3:'#dde6f5',BaCl:'#eef0fa',CuSO4:'#3b95e0',MgSO4:'#e4e8f0',KOH:'#e0f0e0',Ag:'#eeeeee',Mn:'#8e24aa',st:'#f4f4f0'};
+function add(id){T.forEach((x,i)=>{if(x.on){const d=document.createElement('i');d.className='dp';d.style.setProperty('--dc',RC[id]||'#bcd');document.querySelectorAll('.tube')[i].appendChild(d)}});setTimeout(()=>{T.forEach(x=>{if(x.on){const o=react(x.t,id);x.t.log.push([R.find(r=>r[0]==id)[1],o]);x.t.fx=1}});draw()},600)}
+function rs(i){T[i].t=mk(T[i].s,T[i].ex);draw()}
+function run(){const n=+document.getElementById('ps').value;cur=P.find(p=>p[0]==n);done=false;document.getElementById('res').textContent='';
+document.getElementById('q').textContent='Proef '+n+': '+cur[1];
+if(cur[3]){const dirty=Math.random()<.5,s=S[cur[2][0]];cur.ex=cur[3];cur.opts=['0','1'];cur.cand=s;T=[{s,ex:dirty?cur[3]:null,t:mk(s,dirty?cur[3]:null),on:true,truth:dirty?'1':'0'}];document.getElementById('cand').textContent=s.name+' (met of zonder die verontreiniging)'}
+else{cur.ex=null;cur.opts=cur[2].slice().sort((a,b)=>(isNaN(a)-isNaN(b))||(isNaN(a)?a.localeCompare(b):a-b));T=sh(cur[2]).map(id=>({s:S[id],t:mk(S[id]),on:true,truth:id}));document.getElementById('cand').textContent=cur.opts.map(o=>S[o].id+'. '+S[o].name).join(' · ')}
+selA=T.map(_=>'');draw()}
+function chk(){let ok=0;done=true;T.forEach((x,i)=>{const g=selA[i]==x.truth;if(g)ok++;const nm=cur.ex?(x.truth=='1'?'Verontreinigd':'Niet verontreinigd'):x.s.name;document.getElementById('v'+i).innerHTML=(g?'<span class="ok">Goed: '+nm+'</span>':'<span class="bad">Niet goed. Het was: '+nm+'</span>')+(x.t.eq.length?'<div class="eq"><u>Reactievergelijkingen in jouw buisje:</u><br>'+x.t.eq.join('<br>')+'</div>':'')});document.getElementById('res').textContent=ok+' van '+T.length+' goed'}
+document.getElementById('ps').innerHTML=P.map(p=>'<option value="'+p[0]+'">Proef '+p[0]+'</option>').join('');
+document.getElementById('rg').innerHTML=R.map(r=>'<button class="rb" onclick="add(\''+r[0]+'\')"><i style="background:'+(RC[r[0]]||'#e6eef0')+'"></i>'+r[1]+'</button>').join('');
+document.getElementById('ps').onchange=run;run();
+const _d=draw;draw=function(){const v=T.map((_,i)=>{const e=document.getElementById('v'+i);return e?e.innerHTML:''});_d();tbl();T.forEach(x=>x.t.fx=0);if(done)v.forEach((h,i)=>{const e=document.getElementById('v'+i);if(e)e.innerHTML=h})};
+</script></body></html>
